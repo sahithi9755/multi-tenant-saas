@@ -1,0 +1,13 @@
+CREATE TABLE users (
+  id UUID PRIMARY KEY,
+  tenant_id UUID,
+  email VARCHAR NOT NULL,
+  password_hash VARCHAR NOT NULL,
+  full_name VARCHAR NOT NULL,
+  role VARCHAR,
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (tenant_id, email),
+  FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE
+);
